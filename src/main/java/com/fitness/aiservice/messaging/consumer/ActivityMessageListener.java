@@ -17,5 +17,7 @@ public class ActivityMessageListener {
     @RabbitListener(queues = "${rabbitmq.queue.name}")
     public void processActivity(ActivityRequest activityRequest){
         log.info("Received activity: {}", activityRequest);
+        //create AI-gen recommendation for the activity received using gemini-api
+        recommendationService.createRecommendation(activityRequest);
     }
 }

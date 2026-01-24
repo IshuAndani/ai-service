@@ -6,11 +6,10 @@ import java.util.Map;
 
 @Data
 public class ActivityRequest {
-    private String activityId;
+    private String id;
     private String userId;
     private String activityType;
-    private LocalDateTime startTime;
-    private LocalDateTime endTime;
+    private Integer duration;
     private Integer caloriesBurned;
     private Map<String,Object> metrics;
 }
