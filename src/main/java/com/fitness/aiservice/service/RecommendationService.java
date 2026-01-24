@@ -65,6 +65,13 @@ public class RecommendationService {
     public Recommendation createRecommendation(String aiResponse, ActivityRequest activityRequest) throws JsonProcessingException {
 
             ObjectMapper mapper = new ObjectMapper();
+//            JsonNode rootNode = mapper.readTree(aiResponse);
+
+//            String jsonContent = rootNode.asText()
+//                    .replaceAll("```json\\n", "");
+//                    .replaceAll("\\n```", "")
+//                    .trim();
+//            System.out.println("jsonContent : " + jsonContent);
             JsonNode analysisJson = mapper.readTree(aiResponse);
             JsonNode analysisNode = analysisJson.path("analysis");
 
@@ -77,6 +84,10 @@ public class RecommendationService {
             List<String> improvements = extractImprovements(analysisJson.path("improvements"));
             List<String> suggestions = extractSuggestions(analysisJson.path("suggestions"));
             List<String> safety = extractSafetyGuidelines(analysisJson.path("safety"));
+            System.out.println("improvements : " + improvements);
+            System.out.println("suggestions : " + suggestions);
+            System.out.println("safety : " + safety);
+            System.out.println("fullAnalysis : " + fullAnalysis);
             return Recommendation.builder()
                     .activityId(activityRequest.getId())
                     .userId(activityRequest.getUserId())
@@ -84,6 +95,7 @@ public class RecommendationService {
                     .suggestions(suggestions)
                     .improvements(improvements)
                     .safety(safety)
+                    .activityType(activityRequest.getActivityType())
                     .build();
     }
 
